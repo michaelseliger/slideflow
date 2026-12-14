@@ -16,7 +16,7 @@ quick-xml = "0.42"
 roxmltree = "0.21"
 rusqlite = { version = "0.43", features = ["bundled", "functions"] }
 notify = "9"
-walkdir = "2"
+walkdir = "3"
 # Pure-Rust glob matching (aho-corasick/regex-automata/bstr) for per-root
 # exclude patterns — no system libs, so core still builds on Linux CI.
 globset = "0.4"
