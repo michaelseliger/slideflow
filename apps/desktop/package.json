@@ -19,7 +19,7 @@
     "@tauri-apps/plugin-opener": "^2.7.3",
     "@tauri-apps/plugin-shell": "^2.6.0",
     "canvas-confetti": "^1.9.3",
-    "framer-motion": "^14.14.0",
+    "framer-motion": "^15.0.3",
     "lucide-react": "^1.91.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
