@@ -19,6 +19,15 @@ updates:
       - rust
     commit-message:
       prefix: "chore(deps)"
+    # usvg/resvg MUST match the version krilla-svg depends on (it consumes our
+    # usvg::Tree — see the note in the root Cargo.toml), so a solo bump can never
+    # compile. Skip them here: a krilla-svg release is the signal to move, and
+    # usvg + resvg + krilla* are then bumped together by hand in one commit.
+    ignore:
+      - dependency-name: usvg
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: resvg
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
     groups:
       # candle-core / candle-nn / candle-transformers MUST move in lockstep —
       # a mismatched pair breaks the `embeddings` feature (VarBuilder type skew).
@@ -27,6 +36,15 @@ updates:
       candle:
         patterns:
           - "candle-*"
+        update-types:
+          - major
+          - minor
+          - patch
+      # krilla + krilla-svg release in lockstep. Keep them in one PR, which is
+      # also the cue to bump usvg/resvg (ignored above) to match.
+      krilla:
+        patterns:
+          - "krilla*"
         update-types:
           - major
           - minor
@@ -51,6 +69,15 @@ updates:
       - tauri
     commit-message:
       prefix: "chore(deps)"
+    # usvg/resvg MUST match the version krilla-svg depends on (it consumes our
+    # usvg::Tree — see the note in the root Cargo.toml), so a solo bump can never
+    # compile. Skip them here: a krilla-svg release is the signal to move, and
+    # usvg + resvg + krilla* are then bumped together by hand in one commit.
+    ignore:
+      - dependency-name: usvg
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: resvg
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
     groups:
       # Same lockstep rule as the root workspace: candle reaches src-tauri
       # transitively via slideflow-core's embeddings feature, so keep the family
@@ -58,6 +85,15 @@ updates:
       candle:
         patterns:
           - "candle-*"
+        update-types:
+          - major
+          - minor
+          - patch
+      # krilla + krilla-svg release in lockstep. Keep them in one PR, which is
+      # also the cue to bump usvg/resvg (ignored above) to match.
+      krilla:
+        patterns:
+          - "krilla*"
         update-types:
           - major
           - minor
